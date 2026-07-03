@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tus ondas · Guía completa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF6EE;
+    --green: #1F3D33;
+    --green-soft: #4A6B5D;
+    --coral: #D96C4F;
+    --gold: #C29A4B;
+    --pink: #FBEFE9;
+    --line: #E5DDCE;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family:'Poppins',sans-serif;
+    background:var(--cream);
+    color:var(--green);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap { max-width:640px; margin:0 auto; padding:0 22px 80px; }
+
+  /* HERO */
+  header { text-align:center; padding:56px 0 36px; }
+  .star { color:var(--gold); font-size:18px; }
+  .eyebrow {
+    font-size:11px; letter-spacing:4px; text-transform:uppercase;
+    color:var(--coral); font-weight:500; margin-top:10px;
+  }
+  h1 {
+    font-family:'Lora',serif; font-style:italic; font-weight:600;
+    font-size:clamp(38px,9vw,52px); line-height:1.1; margin-top:10px;
+  }
+  .lede {
+    font-family:'Lora',serif; color:var(--green-soft);
+    font-size:17px; max-width:460px; margin:16px auto 0;
+  }
+  .wave { display:block; width:60%; max-width:280px; margin:30px auto 0; }
+
+  /* SECTIONS */
+  section { margin-top:52px; }
+  h2 {
+    font-family:'Lora',serif; font-style:italic; font-weight:600;
+    font-size:26px; text-align:center; margin-bottom:8px;
+  }
+  .sub {
+    text-align:center; color:var(--green-soft); font-size:14px;
+    max-width:440px; margin:0 auto 26px;
+  }
+
+  /* WHY card */
+  .why {
+    background:var(--pink); border:1px solid #F2DFD5; border-radius:14px;
+    padding:26px 24px; font-size:14.5px;
+  }
+  .why p + p { margin-top:12px; }
+  .why b { font-weight:600; }
+
+  /* STEPS with checkboxes */
+  .step {
+    display:flex; gap:16px; align-items:flex-start;
+    padding:18px 0; border-bottom:1px solid var(--line);
+  }
+  .step:last-child { border-bottom:none; }
+  .step input { display:none; }
+  .tick {
+    flex:0 0 34px; height:34px; border:1.5px solid var(--coral); border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Lora',serif; font-style:italic; font-size:16px; color:var(--coral);
+    cursor:pointer; user-select:none; transition:all .2s; margin-top:2px;
+  }
+  .step input:checked + .tick { background:var(--coral); color:#fff; }
+  .step input:checked ~ .stext { opacity:.45; }
+  .stext { transition:opacity .2s; }
+  .stext h3 { font-size:15px; font-weight:600; margin-bottom:3px; }
+  .stext p { font-size:14px; color:var(--green-soft); }
+  .stext .tip {
+    display:inline-block; margin-top:8px; padding:5px 12px;
+    background:var(--pink); border-radius:20px;
+    font-size:12.5px; color:var(--coral); font-weight:500;
+  }
+
+  /* VOLUME tricks */
+  .trick {
+    border:1px solid var(--line); border-radius:14px;
+    padding:20px 22px; margin-bottom:14px; background:#fff9;
+  }
+  .trick h3 {
+    font-family:'Lora',serif; font-style:italic; font-weight:600;
+    font-size:18px; margin-bottom:6px;
+  }
+  .trick h3 span { color:var(--coral); margin-right:6px; font-style:normal; }
+  .trick p { font-size:14px; color:var(--green-soft); }
+
+  /* MISTAKES */
+  .no {
+    display:flex; gap:14px; padding:14px 0;
+    border-bottom:1px dashed var(--line); font-size:14px;
+  }
+  .no:last-child { border-bottom:none; }
+  .no .x { color:var(--coral); font-weight:600; flex:0 0 auto; }
+  .no b { font-weight:600; }
+  .no span.fix { color:var(--green-soft); }
+
+  /* SOS accordion */
+  details {
+    border:1px solid var(--line); border-radius:12px;
+    margin-bottom:12px; background:#fff9; overflow:hidden;
+  }
+  summary {
+    padding:16px 20px; cursor:pointer; font-weight:500; font-size:14.5px;
+    list-style:none; display:flex; justify-content:space-between; align-items:center;
+  }
+  summary::-webkit-details-marker { display:none; }
+  summary::after { content:'+'; color:var(--coral); font-size:20px; font-family:'Lora',serif; }
+  details[open] summary::after { content:'–'; }
+  details .a { padding:0 20px 18px; font-size:14px; color:var(--green-soft); }
+
+  footer { text-align:center; margin-top:64px; }
+  .sign {
+    font-family:'Lora',serif; font-style:italic; font-weight:700; font-size:24px;
+  }
+  .claims {
+    margin-top:14px; font-size:10.5px; letter-spacing:3px;
+    text-transform:uppercase; color:var(--green-soft); font-weight:500;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition:none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="star">★</div>
+    <div class="eyebrow">La guía completa</div>
+    <h1>Tus ondas,<br>con volumen</h1>
+    <p class="lede">Tienes el pelo liso y fino, y el volumen se te escapa. Esta es la guía para que las ondas te duren y el pelo respire.</p>
+    <svg class="wave" viewBox="0 0 400 12"><path d="M0 6 Q 50 0, 100 6 T 200 6 T 300 6 T 400 6" fill="none" stroke="#D96C4F" stroke-width="2"/></svg>
+  </header>
+
+  <section>
+    <h2>Por qué se te aplasta</h2>
+    <div class="why">
+      <p>El pelo fino no es un problema, es un tipo de pelo. Lo que pasa es que <b>pesa poco y cualquier cosa lo vence</b>: el acondicionador en la raíz, las siliconas que se acumulan lavado tras lavado, el calor que lo debilita, y dormir aplastándolo contra la almohada.</p>
+      <p>La estrategia es al revés de lo que parece: <b>menos producto, mejor colocado</b>. Raíces limpias y ligeras, medios y puntas hidratados, y una onda creada sin calor que la memoria del pelo pueda mantener.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>El ritual, paso a paso</h2>
+    <p class="sub">Marca cada paso mientras lo haces. La primera vez tómate tu tiempo, luego sale solo.</p>
+
+    <label class="step">
+      <input type="checkbox"><span class="tick">1</span>
+      <div class="stext">
+        <h3>Lava solo la raíz</h3>
+        <p>El champú de espirulina va en el cuero cabelludo, masajeando con las yemas. La espuma que cae al aclarar ya limpia el resto. Dos lavados si llevas muchos días.</p>
+        <span class="tip">El agua tibia, no caliente: el calor abre la cutícula y desinfla</span>
+      </div>
+    </label>
+
+    <label class="step">
+      <input type="checkbox"><span class="tick">2</span>
+      <div class="stext">
+        <h3>Acondicionador lejos de la raíz</h3>
+        <p>Una nuez pequeña, solo de medios a puntas. Déjalo actuar 2-3 minutos y aclara del todo. Si queda resto, la onda no agarra.</p>
+        <span class="tip">Regla de oro: si tocas la raíz con acondicionador, adiós volumen</span>
+      </div>
+    </label>
+
+    <label class="step">
+      <input type="checkbox"><span class="tick">3</span>
+      <div class="stext">
+        <h3>Quita el exceso de agua, sin frotar</h3>
+        <p>Aprieta el pelo con una camiseta de algodón o una toalla de microfibra, de abajo hacia arriba (scrunch). El pelo tiene que quedar húmedo, no chorreando.</p>
+        <span class="tip">La toalla normal frotada = frizz asegurado en pelo fino</span>
+      </div>
+    </label>
+
+    <label class="step">
+      <input type="checkbox"><span class="tick">4</span>
+      <div class="stext">
+        <h3>Espuma boca abajo</h3>
+        <p>Cabeza hacia abajo, una bola de espuma del tamaño de una mandarina, repartida desde la raíz apretando hacia arriba. Boca abajo la raíz se levanta y la espuma la fija así.</p>
+        <span class="tip">Poca cantidad: en pelo fino, doble de espuma no es doble de volumen, es pelo acartonado</span>
+      </div>
+    </label>
+
+    <label class="step">
+      <input type="checkbox"><span class="tick">5</span>
+      <div class="stext">
+        <h3>Enrolla los rulos</h3>
+        <p>Secciones medianas: si son muy gruesas la onda no se forma, si son muy finas quedan tirabuzones. Enrolla desde la punta hacia la raíz, llegando lo más arriba posible. Los de la coronilla son los que dan el volumen: esos, bien pegados a la raíz.</p>
+        <span class="tip">Alterna la dirección de los rulos para un acabado natural, no de peluquería del 92</span>
+      </div>
+    </label>
+
+    <label class="step">
+      <input type="checkbox"><span class="tick">6</span>
+      <div class="stext">
+        <h3>Espera a que seque del todo</h3>
+        <p>Del todo es del todo: si quitas los rulos con el pelo mínimamente húmedo, la onda cae en una hora. Lo más cómodo: ponerlos por la tarde y dormir con ellos.</p>
+        <span class="tip">Con funda de almohada de seda o satén los rulos molestan menos y hay menos frizz</span>
+      </div>
+    </label>
+
+    <label class="step">
+      <input type="checkbox"><span class="tick">7</span>
+      <div class="stext">
+        <h3>Suelta, gel y scrunch</h3>
+        <p>Quita los rulos con cuidado, sin peinar. Cabeza abajo, un poco de gel en las palmas y scrunch suave sobre las ondas ya formadas. El gel crea una película que las protege.</p>
+      </div>
+    </label>
+
+    <label class="step">
+      <input type="checkbox"><span class="tick">8</span>
+      <div class="stext">
+        <h3>Rompe el cast</h3>
+        <p>Cuando el gel esté seco (el pelo se nota duro), scrunch con las manos hasta que la película cruja y se rompa. Debajo quedan las ondas suaves y con movimiento. Este paso es el que separa las ondas bonitas de las ondas de casco.</p>
+      </div>
+    </label>
+  </section>
+
+  <section>
+    <h2>Los trucos del volumen</h2>
+    <p class="sub">Lo que marca la diferencia entre onda plana y onda con aire.</p>
+
+    <div class="trick">
+      <h3><span>◦</span>Raíz en dirección contraria</h3>
+      <p>Al enrollar los rulos de arriba, hazlo en dirección contraria a como cae tu pelo. Cuando lo sueltes, la raíz queda levantada en vez de pegada al cráneo.</p>
+    </div>
+    <div class="trick">
+      <h3><span>◦</span>Cambia la raya de sitio</h3>
+      <p>Tu pelo lleva años cayendo hacia el mismo lado y está entrenado para quedarse plano ahí. Muévela unos centímetros y la raíz se levanta sola, por pura rebeldía.</p>
+    </div>
+    <div class="trick">
+      <h3><span>◦</span>Sécate la raíz boca abajo</h3>
+      <p>Si algún día usas secador para acelerar (solo la raíz, aire frío o templado), hazlo con la cabeza hacia abajo. Es el minuto mejor invertido en volumen.</p>
+    </div>
+    <div class="trick">
+      <h3><span>◦</span>Al día siguiente: agua y manos</h3>
+      <p>Las ondas del segundo día se despiertan con las manos ligeramente húmedas y un scrunch. Nada de cepillo: el cepillo deshace la onda y la convierte en volumen triste.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Lo que no hay que hacer</h2>
+    <div class="no"><span class="x">✕</span><div><b>Peinar las ondas ya hechas.</b> <span class="fix">Se deshacen. Solo dedos, y poco.</span></div></div>
+    <div class="no"><span class="x">✕</span><div><b>Acondicionador o mascarilla en la raíz.</b> <span class="fix">Es la causa nº 1 del pelo aplastado el mismo día del lavado.</span></div></div>
+    <div class="no"><span class="x">✕</span><div><b>Tocarte el pelo mientras seca.</b> <span class="fix">Cada toque con el pelo húmedo es frizz futuro.</span></div></div>
+    <div class="no"><span class="x">✕</span><div><b>Pasarte de producto.</b> <span class="fix">El pelo fino se satura enseguida. Ante la duda, la mitad.</span></div></div>
+    <div class="no"><span class="x">✕</span><div><b>Coleta apretada con las ondas puestas.</b> <span class="fix">Marca y aplasta. Si necesitas recoger, pinza floja y arriba.</span></div></div>
+  </section>
+
+  <section>
+    <h2>SOS</h2>
+    <details>
+      <summary>Las ondas me duran dos horas</summary>
+      <div class="a">Casi siempre es una de tres: el pelo no estaba seco del todo al quitar los rulos, había resto de acondicionador cerca de la raíz, o faltó gel al final. Revisa en ese orden. Y recuerda: las primeras veces el pelo aún está aprendiendo la forma, la onda mejora con las semanas.</div>
+    </details>
+    <details>
+      <summary>Me queda el pelo duro, efecto casco</summary>
+      <div class="a">Te has pasado de gel o te has saltado el último paso. El cast duro es normal y necesario mientras seca, pero hay que romperlo con scrunch al final. Si aun así queda rígido, la próxima vez usa la mitad de gel.</div>
+    </details>
+    <details>
+      <summary>Tengo frizz por todas partes</summary>
+      <div class="a">Frizz en pelo fino = fricción o falta de hidratación. Repasa: ¿toalla normal frotada? ¿tocaste el pelo mientras secaba? ¿saltaste el acondicionador? La funda de satén y el scrunch con camiseta resuelven el 80% de los casos.</div>
+    </details>
+    <details>
+      <summary>La coronilla me queda plana igual</summary>
+      <div class="a">Los rulos de arriba tienen que ir bien pegados a la raíz y en dirección contraria a la caída natural. Si aún así nada, aplica un pelín más de espuma solo en esa zona, boca abajo, antes de enrollar.</div>
+    </details>
+    <details>
+      <summary>¿Cada cuánto hago el ritual?</summary>
+      <div class="a">El ritual completo, cada lavado (2-3 veces por semana en pelo fino está bien). Entre lavados, despierta las ondas con manos húmedas y scrunch. Más lavados no es más volumen: es más sebo de rebote y más trabajo.</div>
+    </details>
+  </section>
+
+  <footer>
+    <svg class="wave" style="margin:0 auto 26px;" viewBox="0 0 400 12"><path d="M0 6 Q 50 0, 100 6 T 200 6 T 300 6 T 400 6" fill="none" stroke="#4A6B5D" stroke-width="2"/></svg>
+    <div class="sign">Con amor, Dani</div>
+    <div class="claims">Sin sulfatos · Sin siliconas · Natural</div>
+  </footer>
+
+</div>
+</body>
+</html>
